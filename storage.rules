@@ -1,0 +1,45 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // User avatars
+    match /users/avatars/{imageFile} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 2 * 1024 * 1024 // 2MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Business logos
+    match /businesses/logos/{imageFile} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 3 * 1024 * 1024 // 3MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Business covers
+    match /businesses/covers/{imageFile} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024 // 5MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Business gallery
+    match /businesses/gallery/{imageFile} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024 // 5MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Chat images
+    match /chat/images/{chatId}/{imageFile} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.resource.size < 10 * 1024 * 1024 // 10MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

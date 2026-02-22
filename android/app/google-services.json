@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "968099519278",
+    "project_id": "ethiopia-business-hub",
+    "storage_bucket": "ethiopia-business-hub.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:968099519278:android:0a0694b3b79ed1abcdf8bf",
+        "android_client_info": {
+          "package_name": "com.example.ethiopia_business_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIoE6ZGSRQAkL__H1xSd1Ze2kFVSat6co"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
